@@ -1,0 +1,103 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F5F7FA;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+}
+
+
+.login-form,
+.registration-form {
+    width: 380px;
+    background: #FFFFFF;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+.registration-form {
+    width: 450px;
+}
+
+.form-title {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 26px;
+    color: #1F2937;
+}
+
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="tel"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: #2563EB;
+}
+
+
+input[type="submit"] {
+    width: 100px;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2563EB;
+    color: #FFFFFF;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+input[type="submit"]:hover {
+    background-color: #1D4ED8;
+}
+
+
+
+p {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+a {
+    color: #2563EB;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+.error{
+    color: #DC2626;
+    font-size: 13px;
+    margin-top: -12px;
+    margin-bottom: 12px;
+}
