@@ -42,9 +42,70 @@ $result = $stmt->get_result();
 
 $dbUser = $result->fetch_assoc();
 
+
 if (!$dbUser) {
 
-    die("No account exists with this Google email.");
+
+    // Create new user from Google information
+
+    $googleId = $user->id;
+    $fullName = $user->name;
+    $email = $user->email;
+
+
+    // Create username from email
+    $username = explode("@", $email)[0] . rand(100,999);
+
+
+    // Insert new user
+
+   $stmt = $conn->prepare(
+    "INSERT INTO users
+    (full_name, username, email, password, phone, google_id)
+    VALUES (?, ?, ?, ?, ?, ?)"
+);
+$password = password_hash(
+    bin2hex(random_bytes(16)),
+    PASSWORD_DEFAULT
+);
+
+$phone = "";
+    $stmt->bind_param(
+    "ssssss",
+    $fullName,
+    $username,
+    $email,
+    $password,
+    $phone,
+    $googleId
+);
+
+    $stmt->execute();
+
+
+    // Get the newly created user
+
+    $userId = $conn->insert_id;
+
+
+    $stmt = $conn->prepare(
+        "SELECT * FROM users WHERE id = ?"
+    );
+
+
+    $stmt->bind_param(
+        "i",
+        $userId
+    );
+
+
+    $stmt->execute();
+
+
+    $result = $stmt->get_result();
+
+
+    $dbUser = $result->fetch_assoc();
 
 }
 //generate access token and refresh token
