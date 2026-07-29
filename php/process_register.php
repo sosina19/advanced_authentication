@@ -1,6 +1,7 @@
 <?php
-
-session_start();
+require "session.php";
+require "php/csrf.php";
+verifyCsrfToken();
 
 require "db.php";
 
@@ -88,19 +89,13 @@ if (!empty($password)) {
 
     if (
         !preg_match(
-        "/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[\W_])$/",
-        $password
+            "/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[\W_]).{8,}$/",
+            $password
         )
     ) {
 
         $errors["password"] =
-        "Password must contain uppercase, number and special character.";
-
-    }
-    else if (mb_strlen($password) <8) {
-
-        $errors["password"] =
-        "Password must be atleaset 8 characters long.";
+        "Password must contain at least 8 characters, one uppercase letter, one lowercase letter, one number, and one special character.";
 
     }
 }

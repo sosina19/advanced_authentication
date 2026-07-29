@@ -1,5 +1,6 @@
 <?php
-session_start();
+require "session.php";
+require "auth.php";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -10,5 +11,9 @@ session_start();
 </head>
 <body>
     <h1>authentication</h1>
+    <footer>
+      
+     <a href="logout.php">Logout</a>  
+    </footer>
 </body>
 </html>

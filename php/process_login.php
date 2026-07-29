@@ -1,7 +1,7 @@
 <?php
-
-session_start();
-
+require "session.php";
+require "php/csrf.php";
+verifyCsrfToken();
 require "db.php";
 
 
@@ -13,13 +13,9 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
 }
 
-
-// Get data from login form
 $username = trim($_POST["username"]);
 $password = $_POST["password"];
 
-
-// Find user from database
 $stmt = $conn->prepare(
     "SELECT * FROM users WHERE username = ?"
 );
@@ -60,7 +56,6 @@ if ($user && $user["locked_until"] != NULL) {
 
 }
 
-// Check if user exists
 if (!$user) {
 
     echo "Invalid username or password.";
@@ -69,12 +64,10 @@ if (!$user) {
 }
 
 
-// Check password
 if (password_verify($password, $user["password"])) {
 
 
     // Reset failed attempts after successful login
-
     $stmt = $conn->prepare(
         "UPDATE users 
          SET failed_attempts = 0,
@@ -91,16 +84,17 @@ if (password_verify($password, $user["password"])) {
 
     $stmt->execute();
 
+// Create a new session ID 
+session_regenerate_id(true);
 
+// Store user information
+$_SESSION["user_id"] = $user["id"];
+$_SESSION["username"] = $user["username"];
+$_SESSION["logged_in"] = true;
+$_SESSION["last_activity"] = time();
 
-    // Create session
-
-    $_SESSION["user_id"] = $user["id"];
-    $_SESSION["username"] = $user["username"];
-
-
-    header("Location: ../dashboard.php");
-    exit();
+header("Location: ../dashboard.php");
+exit();
 
 
 
@@ -142,8 +136,6 @@ if (password_verify($password, $user["password"])) {
 
         $stmt->execute();
 
-
-
         $_SESSION["errors"]["password"] =
         "Too many failed attempts. Account locked for 5 minutes.";
 
@@ -168,13 +160,10 @@ if (password_verify($password, $user["password"])) {
 
         $stmt->execute();
 
-
-
         $_SESSION["errors"]["password"] =
         "Invalid username or password. Attempt $attempts of 3.";
 
     }
-
 
     $_SESSION["old"]["username"] = $username;
 

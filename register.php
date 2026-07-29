@@ -1,5 +1,7 @@
 <?php
 session_start();
+require "php/csrf.php";
+$token = generateCsrfToken();
 ?>
 
 <!DOCTYPE html>
@@ -16,10 +18,14 @@ session_start();
 <div class="registration-form">
 
     <h3 class="form-title">Registration System</h3>
-
+ 
     <form action="php/process_register.php" method="post">
 
-
+     <input 
+    type="hidden"
+    name="csrf_token"
+     value="<?= $token ?>"
+            >
         <label for="full-name">Full Name:</label>
 
         <input 
@@ -173,7 +179,7 @@ setTimeout(function () {
     // Clear input values
     document.querySelectorAll("input").forEach(function(input) {
 
-        if (input.type !== "submit") {
+        if (input.type !== "submit" && input.type !== "hidden") {
             input.value = "";
         }
 
