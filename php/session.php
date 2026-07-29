@@ -1,11 +1,16 @@
 <?php
 
-session_set_cookie_params([
-    "lifetime" => 0,
-    "path" => "/",
-    "httponly" => true,
-    "secure" => isset($_SERVER["HTTPS"]),
-    "samesite" => "Strict"
-]);
+if (session_status() === PHP_SESSION_NONE) {
 
-session_start();
+    session_set_cookie_params([
+        "lifetime" => 0,
+        "path" => "/",
+        "httponly" => true,
+        "secure" => false,
+        "samesite" => "Lax"
+    ]);
+
+    session_start();
+}
+
+?>

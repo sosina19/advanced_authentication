@@ -1,5 +1,5 @@
 <?php
-require "session.php";
+require_once "session.php";
 require "php/csrf.php";
 verifyCsrfToken();
 

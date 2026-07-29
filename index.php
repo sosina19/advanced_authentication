@@ -1,5 +1,5 @@
 <?php
-require "php/session.php";
+require_once "php/session.php";
 require "php/csrf.php";
 $token = generateCsrfToken();
 ?>
@@ -73,7 +73,9 @@ $token = generateCsrfToken();
 
 
         <input type="submit" value="Login">
-
+        <a href="php/google_login.php">
+            Sign in with Google
+        </a>
 
         <p>
             Don't have an account?

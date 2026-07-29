@@ -1,5 +1,5 @@
 <?php
-require "session.php";
+require_once "session.php";
 require "jwt.php";
 
 if (!isset($_SESSION["logged_in"])) {

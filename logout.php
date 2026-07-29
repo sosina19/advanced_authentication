@@ -1,6 +1,6 @@
 <?php
 
-require "php/session.php";
+require_once "php/session.php";
 require "php/db.php";
 
 if(isset($_SESSION["user_id"])) {

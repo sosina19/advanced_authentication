@@ -1,6 +1,6 @@
 <?php
 
-require "session.php";
+require_once "session.php";
 require "jwt.php";
 require "db.php";
 
