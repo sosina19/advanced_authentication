@@ -1,5 +1,5 @@
 <?php
-session_start();
+require "php/session.php";
 require "php/csrf.php";
 $token = generateCsrfToken();
 ?>

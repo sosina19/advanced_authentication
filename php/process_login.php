@@ -1,7 +1,8 @@
 <?php
 require "session.php";
-require "php/csrf.php";
+require "csrf.php";
 verifyCsrfToken();
+require "jwt.php";
 require "db.php";
 
 
@@ -84,6 +85,37 @@ if (password_verify($password, $user["password"])) {
 
     $stmt->execute();
 
+    // Generate tokens
+    $accessToken = generateAccessToken($user);
+
+    $refreshToken = generateRefreshToken();
+
+    $refreshExpiry = date(
+        "Y-m-d H:i:s",
+        time() + REFRESH_TOKEN_EXPIRY
+    );
+    $loginStartedAt = date(
+    "Y-m-d H:i:s"
+    );
+    // Save refresh token
+    $stmt = $conn->prepare(
+        "UPDATE users
+        SET refresh_token = ?,
+            refresh_expires_at = ?,
+            login_started_at = ?
+        WHERE id = ?"
+    );
+
+    $stmt->bind_param(
+        "sssi",
+        $refreshToken,
+        $refreshExpiry,
+        $loginStartedAt,
+        $user["id"]
+    );
+
+    $stmt->execute();
+
 // Create a new session ID 
 session_regenerate_id(true);
 
@@ -93,6 +125,31 @@ $_SESSION["username"] = $user["username"];
 $_SESSION["logged_in"] = true;
 $_SESSION["last_activity"] = time();
 
+// Send Access Token cookie
+setcookie(
+    "access_token",
+    $accessToken,
+    [
+        "expires" => time() + ACCESS_TOKEN_EXPIRY,
+        "path" => "/",
+        "httponly" => true,
+        "secure" => isset($_SERVER["HTTPS"]),
+        "samesite" => "Strict"
+    ]
+);
+
+// Send Refresh Token cookie
+setcookie(
+    "refresh_token",
+    $refreshToken,
+    [
+        "expires" => time() + REFRESH_TOKEN_EXPIRY,
+        "path" => "/",
+        "httponly" => true,
+        "secure" => isset($_SERVER["HTTPS"]),
+        "samesite" => "Strict"
+    ]
+);
 header("Location: ../dashboard.php");
 exit();
 

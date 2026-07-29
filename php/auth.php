@@ -1,10 +1,26 @@
 <?php
-
 require "session.php";
+require "jwt.php";
 
 if (!isset($_SESSION["logged_in"])) {
     header("Location: ../index.php");
     exit();
+}
+
+// Access token cookie missing (expired or deleted)
+if (!isset($_COOKIE["access_token"])) {
+   header("Location: /php/refresh.php");
+    exit();
+}
+
+
+$payload = verifyAccessToken($_COOKIE["access_token"]);
+
+if (!$payload) {
+
+    header("Location: /php/refresh.php");
+    exit();
+
 }
 
 // 30-minute inactivity timeout

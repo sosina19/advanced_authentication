@@ -1,6 +1,5 @@
 <?php
-require "session.php";
-require "auth.php";
+require "php/auth.php";
 ?>
 <!DOCTYPE html>
 <html lang="en">
