@@ -9,10 +9,12 @@ require "php/auth.php";
     <title>Document</title>
 </head>
 <body>
-    <h1>authentication</h1>
+    <h1><b>authentication</b></h1>
+    <br> <br> 
+   <h3><a href="session_manage.php">Manage Sessions</a></h3>
     <footer>
-      
-     <a href="logout.php">Logout</a>  
+       <br> <br> <br> <br> <br> <br> <br>
+     <a href="logout.php" style="color: red;"><b>Logout</b></a>  
     </footer>
 </body>
 </html>
