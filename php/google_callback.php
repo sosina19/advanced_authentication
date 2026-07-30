@@ -92,19 +92,13 @@ $phone = "";
         "SELECT * FROM users WHERE id = ?"
     );
 
-
     $stmt->bind_param(
         "i",
         $userId
     );
-
-
     $stmt->execute();
 
-
     $result = $stmt->get_result();
-
-
     $dbUser = $result->fetch_assoc();
 
 }
@@ -139,10 +133,43 @@ $stmt->bind_param(
 );
 
 $stmt->execute();
+
+// Log this Google login in user_sessions
+$loginTime = date("Y-m-d H:i:s");
+$ipAddress = $_SERVER["REMOTE_ADDR"];
+$userAgent = $_SERVER["HTTP_USER_AGENT"];
+
+$stmt = $conn->prepare(
+    "INSERT INTO user_sessions
+    (
+        user_id,
+        refresh_token,
+        login_time,
+        last_activity,
+        expires_at,
+        ip_address,
+        user_agent
+    )
+    VALUES (?, ?, ?, ?, ?, ?, ?)"
+);
+$stmt->bind_param(
+    "issssss",
+    $dbUser["id"],
+    $refreshToken,
+    $loginTime,
+    $loginTime,
+    $refreshExpiry,
+    $ipAddress,
+    $userAgent
+);
+$stmt->execute();
+
+$sessionId = $conn->insert_id;
 // 
 session_regenerate_id(true);
 
 $_SESSION["user_id"] = $dbUser["id"];
+$_SESSION["session_id"] = $sessionId;
 $_SESSION["username"] = $dbUser["username"];
 $_SESSION["logged_in"] = true;
 $_SESSION["last_activity"] = time();

@@ -94,10 +94,15 @@ if (password_verify($password, $user["password"])) {
         "Y-m-d H:i:s",
         time() + REFRESH_TOKEN_EXPIRY
     );
+// Log login time and IP address
+$loginTime = date("Y-m-d H:i:s");
+$ipAddress = $_SERVER["REMOTE_ADDR"];
+$userAgent = $_SERVER["HTTP_USER_AGENT"];
+// You can log this information to a database or a log file for auditing purposes. For example, you could insert it into a `login_logs` table in your database:
     $loginStartedAt = date(
     "Y-m-d H:i:s"
     );
-    // Save refresh token
+ // Save refresh token
     $stmt = $conn->prepare(
         "UPDATE users
         SET refresh_token = ?,
@@ -116,11 +121,42 @@ if (password_verify($password, $user["password"])) {
 
     $stmt->execute();
 
+// Save this login as a new session
+$stmt = $conn->prepare(
+    "INSERT INTO user_sessions
+    (
+        user_id,
+        refresh_token,
+        login_time,
+        last_activity,
+        expires_at,
+        ip_address,
+        user_agent
+    )
+    VALUES (?, ?, ?, ?, ?, ?, ?)"
+);
+
+$stmt->bind_param(
+    "issssss",
+    $user["id"],
+    $refreshToken,
+    $loginTime,
+    $loginTime,
+    $refreshExpiry,
+    $ipAddress,
+    $userAgent
+);
+
+$stmt->execute();
+// Get the ID of this session
+$sessionId = $conn->insert_id;    
+
 // Create a new session ID 
 session_regenerate_id(true);
 
 // Store user information
 $_SESSION["user_id"] = $user["id"];
+$_SESSION["session_id"] = $sessionId;
 $_SESSION["username"] = $user["username"];
 $_SESSION["logged_in"] = true;
 $_SESSION["last_activity"] = time();
