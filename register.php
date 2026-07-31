@@ -13,11 +13,13 @@ $token = generateCsrfToken();
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="auth-page">
 
-<div class="registration-form">
+<div class="registration-form auth-shell">
 
+    <div class="brand-mark"><span></span> Secure Auth</div>
     <h3 class="form-title">Registration System</h3>
+    <p class="form-subtitle">Create your account to get started.</p>
  
     <form action="php/process_register.php" method="post">
 
@@ -26,6 +28,8 @@ $token = generateCsrfToken();
     name="csrf_token"
      value="<?= $token ?>"
             >
+
+        <div class="field">
         <label for="full-name">Full Name:</label>
 
         <input 
@@ -42,9 +46,10 @@ $token = generateCsrfToken();
             </p>
 
         <?php endif; ?>
+        </div>
 
 
-
+        <div class="field">
         <label for="new-username">Username:</label>
 
         <input 
@@ -62,9 +67,10 @@ $token = generateCsrfToken();
             </p>
 
         <?php endif; ?>
+        </div>
 
 
-
+        <div class="field">
         <label for="email">Email:</label>
 
         <input 
@@ -82,9 +88,10 @@ $token = generateCsrfToken();
             </p>
 
         <?php endif; ?>
+        </div>
 
 
-
+        <div class="field">
         <label for="new-password">Password:</label>
 
         <input 
@@ -101,9 +108,10 @@ $token = generateCsrfToken();
             </p>
 
         <?php endif; ?>
+        </div>
 
 
-
+        <div class="field">
         <label for="confirm-password">Confirm Password:</label>
 
         <input 
@@ -120,9 +128,10 @@ $token = generateCsrfToken();
             </p>
 
         <?php endif; ?>
+        </div>
 
 
-
+        <div class="field">
         <label for="phone">Phone:</label>
 
         <input 
@@ -140,13 +149,13 @@ $token = generateCsrfToken();
             </p>
 
         <?php endif; ?>
-
+        </div>
 
 
         <input type="submit" value="Register">
 
 
-        <p>
+        <p class="form-footer">
             Already have an account?
             <a href="index.php">Login</a>
         </p>

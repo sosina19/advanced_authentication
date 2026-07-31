@@ -13,12 +13,13 @@ $token = generateCsrfToken();
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="auth-page">
 
-<div class="login-form">
+<div class="login-form auth-shell">
 
+    <div class="brand-mark"><span></span> Secure Auth</div>
     <h3 class="form-title">Login System</h3>
-
+    <p class="form-subtitle">Sign in to continue to your account.</p>
 
     <form action="php/process_login.php" method="post">
 
@@ -27,6 +28,8 @@ $token = generateCsrfToken();
     name="csrf_token"
      value="<?= $token ?>"
         >
+
+        <div class="field">
         <label for="username">Username:</label>
 
         <input 
@@ -43,13 +46,12 @@ $token = generateCsrfToken();
             <p class="error">
                 <?= htmlspecialchars($_SESSION['errors']['username']) ?>
             </p>
-
+git 
         <?php endif; ?>
+        </div>
 
 
-        <br><br>
-
-
+        <div class="field">
         <label for="password">Password:</label>
 
         <input 
@@ -67,17 +69,15 @@ $token = generateCsrfToken();
             </p>
 
         <?php endif; ?>
-
-
-        <br><br>
+        </div>
 
 
         <input type="submit" value="Login">
-        <a href="php/google_login.php">
+        <a class="oauth-link" href="php/google_login.php">
             Sign in with Google
         </a>
 
-        <p>
+        <p class="form-footer">
             Don't have an account?
             <a href="register.php">Register</a>
         </p>

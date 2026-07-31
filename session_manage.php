@@ -24,72 +24,98 @@ $result = $stmt->get_result();
 
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Sessions</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="app-page">
 
-<h2>My Active Sessions</h2>
+<div class="app-frame">
 
-<table border="1">
+    <nav class="app-nav">
+        <a class="brand" href="dashboard.php">Secure Auth</a>
+        <div class="nav-actions">
+            <a class="nav-link" href="dashboard.php">Dashboard</a>
+            <a class="logout-link" href="logout.php">Logout</a>
+        </div>
+    </nav>
 
-<tr>
-    <th>IP Address</th>
-    <th>Login Time</th>
-    <th>Last Activity</th>
-    <th>Status</th>
-</tr>
+    <div class="app-panel">
 
-<?php while ($row = $result->fetch_assoc()) { ?>
+        <h2>My Active Sessions</h2>
+        <p class="panel-lead">Review devices signed in to your account and end any session you do not recognize.</p>
 
-<tr>
+        <div class="table-wrap">
+        <table class="sessions-table">
 
-<td><?= $row["ip_address"] ?></td>
+        <tr>
+            <th>IP Address</th>
+            <th>Login Time</th>
+            <th>Last Activity</th>
+            <th>Status</th>
+        </tr>
 
-<td><?= $row["login_time"] ?></td>
+        <?php while ($row = $result->fetch_assoc()) { ?>
 
-<td><?= $row["last_activity"] ?></td>
+        <tr>
 
-<td>
+        <td><?= $row["ip_address"] ?></td>
 
-<?php
-if ($row["id"] == $_SESSION["session_id"]) {
+        <td><?= $row["login_time"] ?></td>
 
-    echo "Current Session";
+        <td><?= $row["last_activity"] ?></td>
 
-} else {
+        <td>
 
-?>
+        <?php
+        if ($row["id"] == $_SESSION["session_id"]) {
 
-<form action="php/logout_session.php" method="POST">
+            echo '<span class="badge-current">Current Session</span>';
 
-    <input
-        type="hidden"
-        name="session_id"
-        value="<?= $row["id"] ?>"
-    >
+        } else {
 
-    <button type="submit">
-        Logout
-    </button>
+        ?>
 
-</form>
+        <form action="php/logout_session.php" method="POST">
 
-<?php
+            <input
+                type="hidden"
+                name="session_id"
+                value="<?= $row["id"] ?>"
+            >
 
-}
-?>
+            <button type="submit">
+                Logout
+            </button>
 
-</td>
+        </form>
 
-</tr>
+        <?php
 
-<?php } ?>
+        }
+        ?>
 
-</table>
+        </td>
+
+        </tr>
+
+        <?php } ?>
+
+        </table>
+        </div>
+
+        <p class="back-row">
+            <a href="dashboard.php">&larr; Back to Dashboard</a>
+        </p>
+
+    </div>
+
+</div>
 
 </body>
 </html>
